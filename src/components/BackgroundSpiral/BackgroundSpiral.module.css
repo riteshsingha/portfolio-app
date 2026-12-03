@@ -1,14 +1,10 @@
 .container {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
   contain: strict;
-  transform: translateZ(0);
 }
 
 .svg {
@@ -16,35 +12,10 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transform: translateZ(0);
-  backface-visibility: hidden;
-}
-
-.spiralGroup {
-  transform-origin: 0 0;
-  animation: ambientSpin 140s linear infinite;
-  will-change: transform;
-  backface-visibility: hidden;
-}
-
-@keyframes ambientSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 @media (max-width: 768px) {
   .spiralGroup {
     opacity: 0.5;
-    animation: ambientSpin 180s linear infinite;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .spiralGroup {
-    animation: none;
   }
 }

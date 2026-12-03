@@ -6,17 +6,13 @@ import { Experience } from './components/Experience';
 import { Skills } from './components/Skills';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
-import { ScrollProgress } from './components/ScrollProgress';
 import { BackgroundSpiral } from './components/BackgroundSpiral';
 import './styles/global.css';
 
-function AppContent() {
+function App() {
   return (
-    <>
-      {/* Interactive scroll-reactive background spiral */}
+    <ThemeProvider>
       <BackgroundSpiral />
-      
-      <ScrollProgress />
       <Navbar />
       <main>
         <Hero />
@@ -26,14 +22,6 @@ function AppContent() {
         <Contact />
       </main>
       <Footer />
-    </>
-  );
-}
-
-function App() {
-  return (
-    <ThemeProvider>
-      <AppContent />
     </ThemeProvider>
   );
 }
