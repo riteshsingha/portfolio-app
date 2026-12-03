@@ -80,12 +80,57 @@
   height: 32px;
   border-radius: var(--radius-full);
   color: var(--color-text-secondary);
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .themeToggle:hover {
   background: var(--color-border);
   color: var(--color-text-primary);
+}
+
+.themeToggle:active {
+  transform: scale(0.9);
+}
+
+.sunMoon {
+  transform-origin: center;
+  transform: rotate(-12deg);
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.isDark .sunMoon {
+  transform: rotate(0deg);
+}
+
+.sunCore {
+  transform-origin: 12px 12px;
+  transform: scale(1);
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.isDark .sunCore {
+  transform: scale(0.625);
+}
+
+.moonCutout {
+  transform: translate(4.5px, -3.5px);
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.isDark .moonCutout {
+  transform: translate(16px, -16px);
+}
+
+.sunRays {
+  transform-origin: 12px 12px;
+  opacity: 0;
+  transform: scale(0.4) rotate(-45deg);
+  transition: opacity 350ms ease, transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.isDark .sunRays {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
 }
 
 .mobileMenuBtn {
